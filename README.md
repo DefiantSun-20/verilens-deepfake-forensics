@@ -30,7 +30,7 @@ verilens-deepfake-forensics/
 
 ## Quick Start (Windows PowerShell)
 ```powershell
-git clone [https://github.com/DefiantSun-20/verilens-deepfake-forensics.git](https://github.com/DefiantSun-20/verilens-deepfake-forensics.git)
+git clone https://github.com/DefiantSun-20/verilens-deepfake-forensics.git
 cd verilens-deepfake-forensics
 python -m venv venv
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
