@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VeriLens AI — Multimodal Deepfake & Misinformation Forensics</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
+
+  <!-- Top Navigation Bar -->
+  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-10">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-white shadow-lg shadow-indigo-500/30">
+          VL
+        </div>
+        <div>
+          <h1 class="text-lg font-bold tracking-tight text-white">
+            VeriLens AI
+            <span class="text-xs font-medium px-2 py-0.5 ml-2 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Tier 3 Forensics</span>
+          </h1>
+          <p class="text-xs text-slate-400">Multimodal Deepfake, Signal Forensics & Cross-Modal Consistency Engine</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <span id="healthBadge" class="text-xs px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 border border-slate-700">
+          Checking backend...
+        </span>
+        <button id="modeToggleBtn" type="button" onclick="toggleApiMode()"
+          class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition">
+          Live Backend Active
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+    <!-- Left Column: Evidence Upload & Previews -->
+    <section class="lg:col-span-5 space-y-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-5 shadow-xl">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-semibold text-white">1. Submit Media Evidence</h2>
+          <button type="button" onclick="clearInputs()" class="text-xs text-slate-400 hover:text-slate-200 underline">
+            Clear All
+          </button>
+        </div>
+
+        <!-- Simulated Preset Buttons (for quick UI walk-through) -->
+        <div>
+          <label class="block text-xs font-medium text-slate-400 mb-2">Simulated Demo Scenarios (Offline Safe):</label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="loadPreset('deepfake')"
+              class="text-xs py-2 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-rose-300 font-medium transition">
+              Face-Swap Fake
+            </button>
+            <button type="button" onclick="loadPreset('mismatch')"
+              class="text-xs py-2 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 font-medium transition">
+              Voice Mismatch
+            </button>
+            <button type="button" onclick="loadPreset('authentic')"
+              class="text-xs py-2 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-300 font-medium transition">
+              Verified Real
+            </button>
+          </div>
+        </div>
+
+        <!-- Visual File Input -->
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5">Image or Video File (.jpg, .png, .webp, .mp4)</label>
+          <input id="mediaInput" type="file" accept="image/*,video/*"
+            class="block w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-500 bg-slate-950 border border-slate-800 rounded-lg p-1.5" />
+          <p id="mediaLabel" class="text-xs text-slate-500 mt-1">No visual file selected</p>
+          <div id="mediaPreviewBox" class="hidden mt-2 rounded-lg overflow-hidden border border-slate-800 bg-slate-950 p-2"></div>
+        </div>
+
+        <!-- Audio File Input -->
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5">Audio Track / Voice Note (.wav, .mp3, .m4a)</label>
+          <input id="audioInput" type="file" accept="audio/*"
+            class="block w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-500 bg-slate-950 border border-slate-800 rounded-lg p-1.5" />
+          <p id="audioLabel" class="text-xs text-slate-500 mt-1">No audio file selected</p>
+          <div id="audioPreviewBox" class="hidden mt-2"></div>
+        </div>
+
+        <!-- Caption / Claim Text -->
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5">Accompanying Headline, Caption, or Claim Text</label>
+          <textarea id="captionInput" rows="3" placeholder="Paste social media caption, news headline, or transcript claim..."
+            class="w-full rounded-lg bg-slate-950 border border-slate-800 p-3 text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-indigo-500"></textarea>
+        </div>
+
+        <button id="analyzeBtn" type="button" onclick="runLiveScan()"
+          class="w-full py-3 px-4 rounded-lg bg-indigo-600 hover:bg-indigo-500 font-semibold text-sm text-white shadow-lg shadow-indigo-600/25 transition">
+          Run Multimodal Forensic Scan
+        </button>
+      </div>
+    </section>
+
+    <!-- Right Column: Forensic Audit Report -->
+    <section class="lg:col-span-7 space-y-6">
+
+      <!-- Empty State -->
+      <div id="emptyState" class="bg-slate-900/50 border border-dashed border-slate-800 rounded-xl p-12 text-center space-y-3">
+        <p class="text-slate-300 font-medium">Awaiting Evidence Packet</p>
+        <p class="text-xs text-slate-500 max-w-md mx-auto">
+          Upload any real image, video, audio clip, or claim text on the left and click <strong>Run Multimodal Forensic Scan</strong> to generate a real ELA tampering heatmap and cross-modal consistency audit.
+        </p>
+      </div>
+
+      <!-- Loading Spinner -->
+      <div id="loadingState" class="hidden bg-slate-900 border border-slate-800 rounded-xl p-12 text-center space-y-4">
+        <div class="w-10 h-10 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
+        <p class="text-sm font-medium text-indigo-300">Running ELA, FFT spectral checks & cross-modal AI verification...</p>
+      </div>
+
+      <!-- Error / Warning Banner -->
+      <div id="noticeBanner" class="hidden rounded-xl p-3.5 text-xs border bg-amber-950/40 border-amber-700/50 text-amber-200"></div>
+
+      <!-- Results Container -->
+      <div id="resultsPanel" class="hidden space-y-6">
+
+        <!-- Top Verdict Banner -->
+        <div id="verdictCard" class="rounded-xl p-6 border bg-slate-900 border-slate-800 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Forensic Verdict</span>
+              <span id="modeBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700"></span>
+            </div>
+            <h3 id="verdictTitle" class="text-2xl font-extrabold mt-1">MANIPULATED</h3>
+            <p id="latencyText" class="text-xs text-slate-400 mt-1"></p>
+          </div>
+          <div class="flex gap-6 text-right">
+            <div>
+              <span class="text-xs text-slate-400 block">Manipulation Risk</span>
+              <span id="fakeScoreDisplay" class="text-2xl font-bold text-rose-400">0%</span>
+            </div>
+            <div>
+              <span class="text-xs text-slate-400 block">Model Confidence</span>
+              <span id="confidenceDisplay" class="text-2xl font-bold text-slate-200">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Modality Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-semibold text-slate-300">Visual Forensics</span>
+              <span id="visualScore" class="text-xs font-bold text-rose-400">N/A</span>
+            </div>
+            <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+              <div id="visualBar" class="bg-rose-500 h-full rounded-full transition-all" style="width: 0%"></div>
+            </div>
+            <p id="visualSummary" class="text-xs text-slate-400 leading-relaxed pt-1"></p>
+          </div>
+
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-semibold text-slate-300">Audio Forensics</span>
+              <span id="audioScore" class="text-xs font-bold text-amber-400">N/A</span>
+            </div>
+            <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+              <div id="audioBar" class="bg-amber-500 h-full rounded-full transition-all" style="width: 0%"></div>
+            </div>
+            <p id="audioSummary" class="text-xs text-slate-400 leading-relaxed pt-1"></p>
+          </div>
+
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-semibold text-slate-300">Text & Claim Audit</span>
+              <span id="textScore" class="text-xs font-bold text-indigo-400">N/A</span>
+            </div>
+            <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+              <div id="textBar" class="bg-indigo-500 h-full rounded-full transition-all" style="width: 0%"></div>
+            </div>
+            <p id="textSummary" class="text-xs text-slate-400 leading-relaxed pt-1"></p>
+          </div>
+        </div>
+
+        <!-- Audio Transcript (shown only when returned) -->
+        <div id="transcriptBox" class="hidden bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-2">
+          <h4 class="text-sm font-semibold text-white">Extracted Audio Transcript</h4>
+          <p id="transcriptText" class="text-xs text-slate-300 italic bg-slate-950 border border-slate-800 rounded-lg p-3"></p>
+        </div>
+
+        <!-- Video Frame Risk Timeline (shown only for video uploads) -->
+        <div id="timelineBox" class="hidden bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+          <h4 class="text-sm font-semibold text-white">Video Keyframe Risk Timeline</h4>
+          <div id="timelineBars" class="space-y-2"></div>
+        </div>
+
+        <!-- Cross-Modal Anomaly Flags -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-semibold text-white">Cross-Modal Consistency & Anomaly Flags</h4>
+            <button type="button" onclick="downloadJsonReport()"
+              class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-indigo-300 border border-slate-700 transition">
+              Export Forensic JSON
+            </button>
+          </div>
+          <ul id="flagsList" class="space-y-2 text-xs text-slate-300"></ul>
+        </div>
+
+        <!-- Real ELA Heatmap -->
+        <div id="heatmapBox" class="hidden bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-semibold text-white">Error Level Analysis (ELA) Tampering Heatmap</h4>
+            <span class="text-[11px] text-slate-400">Bright uneven regions = higher re-compression delta</span>
+          </div>
+          <img id="heatmapImg" alt="ELA Heatmap" class="max-h-72 rounded-lg border border-slate-700 mx-auto" />
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
