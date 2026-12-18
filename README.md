@@ -46,4 +46,3 @@ Open **`http://127.0.0.1:8000`** in your browser. To run in local **Signal Foren
 ## API Overview
 - `GET /health` — Backend readiness, OpenCV availability, and API key status.
 - `POST /analyze` — `multipart/form-data` accepting any combination of `media_file` (image/video, up to 25 MB), `audio_file` (`.wav`/`.mp3`/`.m4a`, up to 25 MB), and `caption_text`. Returns verdict (`AUTHENTIC`, `MANIPULATED`, or `CROSS_MODAL_MISMATCH`), per-modality scores, transcript, video frame timeline, cross-modal flags, and base64 ELA heatmap.
--
